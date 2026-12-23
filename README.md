@@ -142,6 +142,9 @@ cd Better-SpawnProtect
 This also runs the tests. The mod is `build/libs/betterspawnprotect-neoforge-1.21.1-<version>.jar`; the JAR ending in
 `-sources` is not needed on a server.
 
+Pushing a `v*` tag builds the mod and publishes it as a GitHub release. It is best to set `mod_version` in
+`gradle.properties` to the same version first, because the JAR name uses it.
+
 ## License
 
 [MIT](LICENSE)
