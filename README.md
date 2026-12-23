@@ -5,10 +5,12 @@
 
 **A protected, visible spawn area for NeoForge servers.**
 
-![Minecraft version](https://img.shields.io/badge/minecraft-1.21.1-62B47A)
-![Loader](https://img.shields.io/badge/loader-NeoForge-F16436)
-![Side](https://img.shields.io/badge/side-server--side-4FACFE)
-[![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
+[![CI](https://github.com/sennecools/Better-SpawnProtect/actions/workflows/ci.yml/badge.svg)](https://github.com/sennecools/Better-SpawnProtect/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/sennecools/Better-SpawnProtect?label=version&color=blue)](https://github.com/sennecools/Better-SpawnProtect/releases)
+![Minecraft 1.21.1](https://img.shields.io/badge/minecraft-1.21.1-62B47A)
+![Loader: NeoForge](https://img.shields.io/badge/loader-NeoForge-F16436)
+![Side: server](https://img.shields.io/badge/side-server--side-4FACFE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
 </div>
 
@@ -25,12 +27,15 @@ mobs do not spawn, and a particle border shows where the zone ends.
 - **No hostile spawns** and no explosion damage inside the zone.
 - **Particle border** that appears when a player comes close, in a color you choose.
 - **Enter and leave messages** above the hotbar, with a soft chime.
+- **Bypass permission** for builders, with support for permissions mods such as LuckPerms.
+- **Live changes:** move, resize or reload the zone with commands, without a restart.
 
-Every protection can be switched off on its own.
+Every protection and the border can be switched off on their own.
 
-## Installation
+## Quickstart
 
-1. Put the Better-SpawnProtect JAR in the `mods/` folder of your NeoForge server and start the server.
+1. Put the Better-SpawnProtect JAR from [Releases](https://github.com/sennecools/Better-SpawnProtect/releases) in the
+   `mods/` folder of your NeoForge server and start the server.
 2. Make yourself operator by typing `op YourName` in the server console. Join, stand in the middle of your spawn and run
    `/spawnprotect setcenter`.
 3. Choose the size with `/spawnprotect setradius 100`, then check the result with `/spawnprotect info`.
@@ -76,8 +81,19 @@ After editing the file, run `/spawnprotect reload`. No restart is needed.
 | `borderViewDistance` | How close a player must be to the edge to see the border, from 1 to 128 blocks. |
 | `borderColorHex` | Border color as `#` and six hex digits. |
 
-A setting you leave out uses its default. A misspelled setting or wrong value is an error, and your file is never
-overwritten because of it:
+A setting you leave out uses its default, so a short file works too. This one protects builds in a smaller zone with a
+blue border, but leaves damage and hunger as in the rest of the world:
+
+```json
+{
+  "radius": 64,
+  "noDamage": false,
+  "noHungerLoss": false,
+  "borderColorHex": "#4FACFE"
+}
+```
+
+A misspelled setting or wrong value is an error, and your file is never overwritten because of it:
 
 - **On reload:** the command shows what is wrong and the current settings stay active.
 - **On server start:** the error is in `logs/latest.log`, and the default settings are used until you fix the file.
@@ -113,9 +129,18 @@ LuckPerms. It does not give access to the commands.
 - **Minecraft has its own spawn protection.** `spawn-protection` in `server.properties` is 16 blocks by default and also
   stops non-operators from using doors and chests there. Set it to `0` and restart to use only this mod.
 
-## Building
+## Building from Source
 
-With Java 21, run `./gradlew build`. The JAR ends up in `build/libs/`; use the one without `-sources` in its name.
+You need Git and Java 21.
+
+```sh
+git clone https://github.com/sennecools/Better-SpawnProtect.git
+cd Better-SpawnProtect
+./gradlew build
+```
+
+This also runs the tests. The mod is `build/libs/betterspawnprotect-neoforge-1.21.1-<version>.jar`; the JAR ending in
+`-sources` is not needed on a server.
 
 ## License
 
