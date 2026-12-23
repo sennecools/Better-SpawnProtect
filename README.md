@@ -20,6 +20,16 @@ mobs do not spawn, and a particle border shows where the zone ends.
 
 **Minecraft 1.21.1** · **NeoForge 21.1.268 or newer (21.1.x)** · **Java 21** · Server-side, players install nothing
 
+## Screenshots
+
+| Entering the zone | Leaving the zone |
+|:-:|:-:|
+| ![Gold "Entered Spawn Safe Zone" message above the hotbar, with a village on the left and the amber particle border on the right](docs/screenshots/zone-enter.png) | ![Red "Left Spawn Safe Zone — Wilderness" message above the hotbar, looking back at the village through the amber particle border](docs/screenshots/zone-leave.png) |
+
+| Breaking a block inside the zone | `/spawnprotect info` |
+|:-:|:-:|
+| ![White "Spawn is protected" message above the hotbar after trying to mine cobblestone above a village bell](docs/screenshots/build-denied.png) | ![Chat output of the info command with the zone center, radius, every protection and the particle border settings](docs/screenshots/info-command.png) |
+
 ## Features
 
 - **Build protection:** players cannot break or place blocks, or harm item frames, armor stands and animals.
